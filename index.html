@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UrbanFit - Premium Fashion Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Google Font - Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --brand-color: #FF6600;
+      --brand-gold: #FFD700;
+      --hover-blue: #00BFFF;
+      --black-bg: #111111;
+      --white-text: #FFFFFF;
+      --text-dark: #1a1a1a;
+      --text-light: #666;
+      --bg-light: #f9f9f9;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* NAVBAR - ALWAYS VISIBLE */
+    .navbar {
+      background: var(--black-bg) !important;
+      padding: 15px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      padding: 10px 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 32px;
+      background: linear-gradient(135deg, var(--brand-color) 0%, var(--brand-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+    }
+
+    /* Make navbar items always visible */
+    .navbar-nav {
+      display: flex !important;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: var(--white-text) !important;
+      margin: 0 15px;
+      font-size: 16px;
+      font-weight: 500;
+      position: relative;
+      transition: all 0.3s ease;
+      padding: 8px 15px !important;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--brand-color);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--hover-blue) !important;
+    }
+
+    .nav-link:hover::after {
+      width: 80%;
+    }
+
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-left: 20px;
+    }
+
+    .nav-icons .nav-link {
+      font-size: 22px;
+      margin: 0;
+      padding: 8px !important;
+    }
+
+    .cart-icon-wrapper {
+      position: relative;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--brand-color);
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    /* Account Dropdown */
+    .account-dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu-custom {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: white;
+      min-width: 150px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      border-radius: 8px;
+      margin-top: 10px;
+      z-index: 1000;
+      overflow: hidden;
+    }
+
+    .dropdown-menu-custom.show {
+      display: block;
+    }
+
+    .dropdown-menu-custom a {
+      display: block;
+      padding: 12px 20px;
+      color: var(--text-dark);
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown-menu-custom a:hover {
+      background: var(--brand-color);
+      color: white;
+    }
+
+    /* Search Overlay */
+    .search-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.95);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .search-overlay.active {
+      display: flex;
+    }
+
+    .search-box {
+      width: 90%;
+      max-width: 600px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 20px 60px 20px 25px;
+      font-size: 24px;
+      border: 3px solid var(--brand-color);
+      border-radius: 50px;
+      outline: none;
+    }
+
+    .search-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 40px;
+      cursor: pointer;
+    }
+
+    .search-icon-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--brand-color);
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* HERO CAROUSEL */
+    .hero {
+      height: 100vh;
+      position: relative;
+    }
+
+    .carousel-item {
+      height: 100vh;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .carousel-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-box {
+      background: rgba(255,255,255,0.95);
+      padding: 50px 40px;
+      max-width: 550px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-box h6 {
+      color: var(--brand-color);
+      font-size: 14px;
+      letter-spacing: 3px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .hero-box h1 {
+      font-size: 52px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      color: var(--text-dark);
+    }
+
+    .hero-box p {
+      color: var(--text-light);
+      margin-bottom: 30px;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .btn-brand {
+      background: linear-gradient(135deg, var(--brand-color) 0%, var(--brand-gold) 100%);
+      color: white;
+      padding: 15px 45px;
+      border: none;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      border-radius: 50px;
+      font-size: 16px;
+      box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-brand:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255, 102, 0, 0.5);
+      color: white;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+      width: 60px;
+      height: 60px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.8;
+      transition: all 0.3s ease;
+    }
+
+    .carousel-control-prev:hover,
+    .carousel-control-next:hover {
+      opacity: 1;
+      background: white;
+    }
+
+    .carousel-control-prev {
+      left: 30px;
+    }
+
+    .carousel-control-next {
+      right: 30px;
+    }
+
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+      filter: invert(1);
+      width: 30px;
+      height: 30px;
+    }
+
+    .carousel-indicators button {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--brand-color);
+    }
+
+    /* SECTION HEADINGS */
+    .section-heading {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-heading h2 {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--text-dark);
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-heading h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(135deg, var(--brand-color) 0%, var(--brand-gold) 100%);
+      border-radius: 2px;
+    }
+
+    .section-heading p {
+      color: var(--text-light);
+      font-size: 17px;
+      margin-top: 25px;
+    }
+
+    /* CATEGORIES */
+    .categories-section {
+      padding: 80px 0;
+      background: var(--bg-light);
+    }
+
+    .category-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      height: 450px;
+      border-radius: 15px;
+      transition: all 0.4s ease;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      text-decoration: none;
+      display: block;
+    }
+
+    .category-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .category-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.4s ease;
+    }
+
+    .category-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .category-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 70%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 35px;
+      color: white;
+      transition: all 0.4s ease;
+    }
+
+    .category-card:hover .category-overlay {
+      background: linear-gradient(to top, rgba(255,102,0,0.9) 0%, rgba(0,0,0,0.5) 70%);
+    }
+
+    .category-overlay h4 {
+      font-size: 32px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .category-overlay p {
+      font-size: 16px;
+      margin-bottom: 20px;
+      opacity: 0.95;
+    }
+
+    .category-link {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 1px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    .category-link:hover {
+      gap: 15px;
+      color: var(--brand-gold);
+    }
+
+    /* PRODUCTS */
+    .products-section {
+      padding: 80px 0;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+      margin-bottom: 30px;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .product-image {
+      position: relative;
+      overflow: hidden;
+      height: 320px;
+      background: #f5f5f5;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.4s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.08);
+    }
+
+    .product-actions {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .product-card:hover .product-actions {
+      opacity: 1;
+    }
+
+    .action-btn {
+      background: white;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      font-size: 18px;
+    }
+
+    .action-btn:hover {
+      background: var(--brand-color);
+      color: white;
+      transform: scale(1.15);
+    }
+
+    .product-info {
+      padding: 25px;
+    }
+
+    .product-category {
+      color: var(--brand-color);
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .product-title {
+      font-size: 19px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    .product-price {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 15px;
+    }
+
+    .add-to-cart-btn {
+      width: 100%;
+      background: var(--black-bg);
+      color: white;
+      border: none;
+      padding: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(10px);
+      border-radius: 8px;
+    }
+
+    .product-card:hover .add-to-cart-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .add-to-cart-btn:hover {
+      background: var(--brand-color);
+    }
+
+    /* CART MODAL */
+    .modal-header {
+      background: var(--black-bg);
+      color: white;
+      border-bottom: 3px solid var(--brand-color);
+    }
+
+    .modal-title {
+      font-weight: 700;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid #eee;
+      gap: 20px;
+    }
+
+    .cart-item-image {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .cart-item-price {
+      color: var(--brand-color);
+      font-weight: 600;
+    }
+
+    .remove-item {
+      background: none;
+      border: none;
+      color: #dc3545;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .cart-total {
+      padding: 20px;
+      background: var(--bg-light);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-light);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--black-bg);
+      color: var(--white-text);
+      padding: 80px 0 30px;
+    }
+
+    .footer-brand {
+      font-size: 32px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--brand-color) 0%, var(--brand-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+    }
+
+    .footer-desc {
+      color: #999;
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      margin-right: 12px;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      font-size: 18px;
+    }
+
+    .social-links a:hover {
+      background: var(--brand-color);
+      transform: translateY(-5px);
+    }
+
+    .footer-title {
+      color: white;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #999;
+      text-decoration: none;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .footer-links a:hover {
+      color: var(--brand-color);
+      padding-left: 8px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 50px;
+      padding-top: 30px;
+      text-align: center;
+      font-size: 15px;
+      color: #999;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1200px) {
+      .nav-link {
+        margin: 0 10px;
+        font-size: 14px;
+      }
+      
+      .nav-icons {
+        gap: 10px;
+        margin-left: 10px;
+      }
+    }
+
+    @media (max-width: 991px) {
+      .navbar-brand {
+        font-size: 24px;
+      }
+      
+      .nav-link {
+        margin: 0 8px;
+        font-size: 13px;
+        padding: 6px 10px !important;
+      }
+      
+      .nav-icons .nav-link {
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-box h1 {
+        font-size: 36px;
+      }
+
+      .section-heading h2 {
+        font-size: 32px;
+      }
+
+      .category-card {
+        height: 350px;
+      }
+
+      .carousel-control-prev,
+      .carousel-control-next {
+        width: 45px;
+        height: 45px;
+      }
+
+      .carousel-control-prev {
+        left: 15px;
+      }
+
+      .carousel-control-next {
+        right: 15px;
+      }
+      
+      /* Stack navbar on very small screens */
+      .navbar-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .nav-icons {
+        margin-left: 0;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR - ALL ITEMS ALWAYS VISIBLE -->
+<nav class="navbar sticky-top">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html">UrbanFit</a>
+    
+    <div class="d-flex align-items-center">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="men.html">Men</a></li>
+        <li class="nav-item"><a class="nav-link" href="women.html">Women</a></li>
+        <li class="nav-item"><a class="nav-link" href="kids.html">Kids</a></li>
+      </ul>
+      
+      <div class="nav-icons">
+        <a class="nav-link" href="#" id="searchIcon"><i class="bi bi-search"></i></a>
+        <div class="account-dropdown">
+          <a class="nav-link" href="#" id="accountIcon"><i class="bi bi-person"></i></a>
+          <div class="dropdown-menu-custom" id="accountDropdown">
+            <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Login</a>
+            <a href="#" data-bs-toggle="modal" data-bs-target="#signupModal">Signup</a>
+          </div>
+        </div>
+        <div class="cart-icon-wrapper">
+          <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#cartModal">
+            <i class="bi bi-cart3"></i>
+          </a>
+          <span class="cart-badge" id="cartCount">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close" id="searchClose">&times;</button>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search products..." autocomplete="off">
+    <button class="search-icon-btn"><i class="bi bi-search"></i></button>
+  </div>
+</div>
+
+<!-- HERO CAROUSEL -->
+<section id="home" class="hero">
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <!-- Men Slide -->
+      <div class="carousel-item active" style="background-image:url('https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=1920&q=80');">
+        <div class="container h-100 d-flex align-items-center hero-content">
+          <div class="hero-box">
+            <h6>Men's Collection 2024</h6>
+            <h1>Sharp & Sophisticated</h1>
+            <p>Discover premium menswear that combines style, comfort, and confidence for the modern gentleman.</p>
+            <a href="men.html" class="btn btn-brand">Shop Men's</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Women Slide -->
+      <div class="carousel-item" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1920&q=80');">
+        <div class="container h-100 d-flex align-items-center hero-content">
+          <div class="hero-box">
+            <h6>Women's Collection 2024</h6>
+            <h1>Elegance Redefined</h1>
+            <p>Embrace timeless fashion with our curated collection of women's clothing designed for every occasion.</p>
+            <a href="women.html" class="btn btn-brand">Explore Women's</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kids Slide -->
+      <div class="carousel-item" style="background-image:url('https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=1920&q=80');">
+        <div class="container h-100 d-flex align-items-center hero-content">
+          <div class="hero-box">
+            <h6>Kids' Collection 2024</h6>
+            <h1>Fun & Functional</h1>
+            <p>Quality clothing for your little ones that's built to last through all their adventures and play.</p>
+            <a href="kids.html" class="btn btn-brand">Browse Kids'</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories-section">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Styles for Everyone</h2>
+      <p>Discover fashion curated for men, women, and kids</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <a href="men.html" class="category-card">
+          <img src="https://images.unsplash.com/photo-1516826957135-700dedea698c?w=600&q=80" alt="Men's Fashion">
+          <div class="category-overlay">
+            <h4>Men</h4>
+            <p>Casual, formal & streetwear essentials</p>
+            <span class="category-link">Explore Collection <i class="bi bi-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a href="women.html" class="category-card">
+          <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=600&q=80" alt="Women's Fashion">
+          <div class="category-overlay">
+            <h4>Women</h4>
+            <p>Trendy, elegant & timeless pieces</p>
+            <span class="category-link">Explore Collection <i class="bi bi-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a href="kids.html" class="category-card">
+          <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600&q=80" alt="Kids' Fashion">
+          <div class="category-overlay">
+            <h4>Kids</h4>
+            <p>Comfortable & playful styles</p>
+            <span class="category-link">Explore Collection <i class="bi bi-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDING PRODUCTS - REDUCED TO 6 ITEMS -->
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Trending Now</h2>
+      <p>What everyone is loving right now</p>
+    </div>
+
+    <div class="row g-4" id="productsGrid">
+      <!-- Product 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80" alt="Classic T-Shirt">
+            <div class="product-actions">
+              <button class="action-btn" onclick="toggleWishlist(this)"><i class="bi bi-heart"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">Men's Wear</div>
+            <h5 class="product-title">Classic Cotton T-Shirt</h5>
+            <div class="product-price">$29.99</div>
+            <button class="add-to-cart-btn" onclick="addToCart('Classic Cotton T-Shirt', 29.99, 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80')">ADD TO CART</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&q=80" alt="Elegant Dress">
+            <div class="product-actions">
+              <button class="action-btn" onclick="toggleWishlist(this)"><i class="bi bi-heart"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">Women's Wear</div>
+            <h5 class="product-title">Elegant Summer Dress</h5>
+            <div class="product-price">$89.99</div>
+            <button class="add-to-cart-btn" onclick="addToCart('Elegant Summer Dress', 89.99, 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&q=80')">ADD TO CART</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=400&q=80" alt="Kids Hoodie">
+            <div class="product-actions">
+              <button class="action-btn" onclick="toggleWishlist(this)"><i class="bi bi-heart"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">Kids' Wear</div>
+            <h5 class="product-title">Playful Kids Hoodie</h5>
+            <div class="product-price">$34.99</div>
+            <button class="add-to-cart-btn" onclick="addToCart('Playful Kids Hoodie', 34.99, 'https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=400&q=80')">ADD TO CART</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&q=80" alt="Denim Jacket">
+            <div class="product-actions">
+              <button class="action-btn" onclick="toggleWishlist(this)"><i class="bi bi-heart"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">Men's Wear</div>
+            <h5 class="product-title">Casual Denim Jacket</h5>
+            <div class="product-price">$79.99</div>
+            <button class="add-to-cart-btn" onclick="addToCart('Casual Denim Jacket', 79.99, 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&q=80')">ADD TO CART</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&q=80" alt="Knit Sweater">
+            <div class="product-actions">
+              <button class="action-btn" onclick="toggleWishlist(this)"><i class="bi bi-heart"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">Women's Wear</div>
+            <h5 class="product-title">Cozy Knit Sweater</h5>
+            <div class="product-price">$64.99</div>
+            <button class="add-to-cart-btn" onclick="addToCart('Cozy Knit Sweater', 64.99, 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&q=80')">ADD TO CART</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80" alt="Kids Joggers">
+            <div class="product-actions">
+              <button class="action-btn" onclick="toggleWishlist(this)"><i class="bi bi-heart"></i></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">Kids' Wear</div>
+            <h5 class="product-title">Comfort Joggers</h5>
+            <div class="product-price">$39.99</div>
+            <button class="add-to-cart-btn" onclick="addToCart('Comfort Joggers', 39.99, 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80')">ADD TO CART</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART MODAL -->
+<div class="modal fade" id="cartModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-cart3"></i> Shopping Cart</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="cartItems">
+        <div class="empty-cart">
+          <i class="bi bi-cart3" style="font-size: 60px; color: #ddd;"></i>
+          <p style="margin-top: 20px;">Your cart is empty</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="cart-total w-100" id="cartTotal" style="display: none;">
+          Total: $<span id="totalAmount">0.00</span>
+        </div>
+        <button type="button" class="btn btn-brand" id="checkoutBtn" style="display: none;">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Login to UrbanFit</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" placeholder="Enter your email">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" placeholder="Enter your password">
+          </div>
+          <button type="submit" class="btn btn-brand w-100">Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal fade" id="signupModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Join UrbanFit</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" placeholder="Enter your name">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" placeholder="Enter your email">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" placeholder="Create a password">
+          </div>
+          <button type="submit" class="btn btn-brand w-100">Sign Up</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">UrbanFit</div>
+        <p class="footer-desc">Premium fashion for the modern lifestyle. Quality clothing that defines your unique style and empowers your confidence.</p>
+        <div class="social-links">
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-md-6">
+        <h5 class="footer-title">Shop</h5>
+        <ul class="footer-links">
+          <li><a href="men.html">Men</a></li>
+          <li><a href="women.html">Women</a></li>
+          <li><a href="kids.html">Kids</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <h5 class="footer-title">Company</h5>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <h5 class="footer-title">Social</h5>
+        <ul class="footer-links">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">Pinterest</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 UrbanFit. All rights reserved. Built with passion for fashion.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="cart.js"></script>
+
+</body>
+</html>
